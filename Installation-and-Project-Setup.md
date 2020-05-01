@@ -28,6 +28,8 @@ Their content is very useful when debugging 😄
 
   This folder will contain every runtime dependency (DLL) that this Module needs. It is required to support loading NuGet and project references effectively by Blazor.
 
+These files will be later served under `_content/YOUR_MODULE_NAME/` using StaticWebAssets in the blazor host.
+
 ## Creating an "aggregated" Module
 
 Having *every* dependency copied to each module isn't a storage-friendly solution but it's perfect for creating completely isolated modules.
