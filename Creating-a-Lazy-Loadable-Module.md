@@ -24,7 +24,7 @@ Their content is very useful when debugging 😄
 
 These files will be automaticlly served as StaticWebAssets by the Blazor host.
 
-## Creating an "aggregated" Module
+## Creating an "Aggregated" Module
 
 Having *every* dependency copied to each module isn't a storage-friendly solution but it's perfect for creating completely isolated modules.
 
