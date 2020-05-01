@@ -6,7 +6,7 @@ In this section we will explore 2 things:
 
 A lazy loadable module is just a **.NET assembly (project)** with few extra steps at build time.
 
-In order to covert your project to a lazy loadable module, it will require:
+In order to covert your csproj to a lazy loadable module, it will require:
 - To use `Microsoft.NET.Sdk.Razor` as SDK.
 - To have `BlazorLazyLoading.Module` as `PackageReference` (recommended to use `PrivateAssets="all"`).
 
