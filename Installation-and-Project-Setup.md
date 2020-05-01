@@ -10,7 +10,7 @@ In order to covert your project to a lazy loadable module, it will require:
 - To use `Microsoft.NET.Sdk.Razor` as SDK.
 - To have `BlazorLazyLoading.Module` as `PackageReference` (recommended to use `PrivateAssets="all"`).
 
-and... **done!** Your assembly (and every dependency) can now be lazy loaded 😄<br/>
+and... **done!** Your assembly can now be lazy loaded 😄<br/>
 
 > (?) `BlazorLazyLoading.Module` will not add any runtime dependency, it just contains build tooling.
 
@@ -19,12 +19,12 @@ and... **done!** Your assembly (and every dependency) can now be lazy loaded �
 When building the module, you will notice how 2 *paths* are automatically generated.<br/>
 This information is very useful when debugging :)
 
-- **wwwroot/_lazy.json** *(file)*
+- **wwwroot/_lazy.json** *(manifest file)*
 
   This file includes metadata to be consumed by the client in order to effectively find resources in the Module.<br/>As for v1 it includes **Razor Components and Pages** (with routing).
 
 
-- **wwwroot/_lazy/** *(directory)*
+- **wwwroot/_lazy/** *(bin directory)*
 
   This folder will contain every runtime dependency (DLL) that this Module needs. It is required to support loading NuGet and project references effectively by Blazor.
 
@@ -40,7 +40,17 @@ If you are **not** aiming for **complete isolation** and **just want lazy loadin
     ```
     <ProjectReference Name="MyLazyArea" Include="..\MyLazyArea\MyLazyArea.csproj" />
     ```
-> **Important!** Be sure you specify a **module name** in the `ProjectReference` or it will **NOT** be able to generate metadata properly at build time!
+> **Important!** Be sure you specify a **module name** in the `ProjectReference` or it will **NOT** be able to generate the manifest properly at build time!
+
+## Advanced scenario: Skipping the Manifest Generation
+
+If you wish to load the module manually by using `IAssemblyLoader`, you can disable the manifest generation step by setting `BLLGenerateLazyManifest` to `false`:
+
+```xml
+<PropertyGroup>
+    <BLLGenerateLazyManifest>false<BLLGenerateLazyManifest>
+</PropertyGroup>
+```
 
 # Installation
 There are 4 packages available, each of them with a very specific responsability.
