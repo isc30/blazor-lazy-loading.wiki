@@ -15,4 +15,4 @@ builder.Services.AddLazyLoading(new LazyLoadingOptions
 });
 ```
 
-> We will talk about `ModuleHints` in [**Configuring Lazy Loading**](Configuring-Lazy-Loading), feel free to navigate there 😃 
+>We will talk about `ModuleHints` in [**Configuring Lazy Loading**](Configuring-Lazy-Loading), feel free to navigate there 😃 
