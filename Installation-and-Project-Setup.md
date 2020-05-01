@@ -38,7 +38,7 @@ If you are **NOT** aiming for **absolute dependency isolation** and **just want 
 
 1. Remove the `BlazorLazyLoading.Module` reference from all your Lazy Modules (if you already converted them).
 
-1. Create a new Module project **without any content or dependencies**, just `BlazorLazyLoading.Module`.<br/>*I personally recommend `ModulesHost` as for the name*.
+1. Create a new Module project **without any content or dependencies**, just `BlazorLazyLoading.Module`. (*I personally recommend `ModulesHost` as for the name*)
 
 1. Reference all the lazy projects using `ProjectReference` and **specifying the module name** like the following:<br/>
     ```xml
