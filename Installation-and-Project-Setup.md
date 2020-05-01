@@ -17,7 +17,7 @@ and... **done!** Your assembly can now be lazy loaded 😄<br/>
 ## Building the Module
 
 When building the module, you will notice how 2 *paths* are automatically generated.<br/>
-This information is very useful when debugging :)
+Their content is very useful when debugging 😄
 
 - **wwwroot/_lazy.json** *(manifest file)*
 
