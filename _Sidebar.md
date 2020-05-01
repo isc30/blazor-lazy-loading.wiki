@@ -7,5 +7,5 @@
   * [Server](Serving-Lazy-Modules-@-Server)
 * [Configuring Lazy Loading](Configuring-Lazy-Loading)
 * [Lazy Components](Components)
-  * [&lt;Lazy&gt;](Components-Lazy)
-  * [&lt;LazyRouter&gt;](Components-LazyRouter)
+  * [&lt;Lazy&gt;](Components-@-Lazy)
+  * [&lt;LazyRouter&gt;](Components-@-LazyRouter)
