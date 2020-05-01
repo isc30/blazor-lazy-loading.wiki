@@ -27,4 +27,12 @@ public class Startup
 }
 ```
 
->We will talk about `ModuleHints` in [**Configuring Lazy Loading**](Configuring-Lazy-Loading), feel free to navigate there 😃 
+# LazyLoadingOptions
+
+* ModuleHints
+  >Specifies a list of Module Names (hints) to:
+  >- Download DLLs from them
+  >- Use their manifest to locate lazy resources
+
+* UseAssemblyIsolation
+  >x
