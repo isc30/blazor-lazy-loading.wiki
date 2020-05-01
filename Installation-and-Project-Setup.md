@@ -34,7 +34,7 @@ These files will be automaticlly served as StaticWebAssets by the Blazor host.
 
 Having *every* dependency copied to each module isn't a storage-friendly solution but it's perfect for creating completely isolated modules.
 
-If you are **NOT** aiming for **absolute isolation** and **just want lazy loading**, the following approach is recommended:
+If you are **NOT** aiming for **absolute dependency isolation** and **just want lazy loading**, the following approach is recommended:
 
 1. Remove the `BlazorLazyLoading.Module` reference from all your Lazy Modules (if you already converted them).
 
