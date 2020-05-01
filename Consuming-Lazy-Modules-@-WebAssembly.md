@@ -1,6 +1,6 @@
-The following nuget package includes everything you need to support lazy loading on **Blazor WebAssembly** (when statically published or using DevServer).<br/>
+The following nuget package includes everything you need to support lazy loading on **Blazor WebAssembly** (when statically published, using DevServer or using [DualMode](https://github.com/Suchiman/BlazorDualMode)).<br/>
 
-It can be installed by adding the following line inside the csproj:
+It can be installed by adding the following line inside the host csproj:
 
 ```xml
 <PackageReference Include="BlazorLazyLoading.Wasm" Version="1.0.0" PrivateAssets="all" />
