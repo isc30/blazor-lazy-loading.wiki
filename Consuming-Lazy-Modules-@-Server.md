@@ -26,3 +26,5 @@ public class Startup
     }
 }
 ```
+
+> We will talk about `ModuleHints` in [**Configuring Lazy Loading**](https://github.com/isc30/blazor-lazy-loading/wiki/Configuring-Lazy-Loading), feel free to navigate there 😃 
