@@ -18,4 +18,4 @@ builder.Services.AddLazyLoading(new LazyLoadingOptions
 });
 ```
 
-> We will talk about `ModuleHints` in **Configuring Lazy Loading**, feel free to navigate there 😃 
+> We will talk about `ModuleHints` in [**Configuring Lazy Loading**](https://github.com/isc30/blazor-lazy-loading/wiki/Configuring-Lazy-Loading), feel free to navigate there 😃 
