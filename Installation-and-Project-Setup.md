@@ -10,9 +10,9 @@ In order to covert your csproj to a lazy loadable module, it will require:
 - To use `Microsoft.NET.Sdk.Razor` as SDK.
 - To have `BlazorLazyLoading.Module` as `PackageReference` (recommended to use `PrivateAssets="all"`).
 
-and... **done!** Your assembly can now be lazy loaded 😄<br/>
+and... **done!** Your module can now be lazy loaded 😄<br/>
 
-> (?) `BlazorLazyLoading.Module` will not add any runtime dependency, it just contains build tooling.
+> ℹ️ `BlazorLazyLoading.Module` will not add any runtime dependency, it just contains build tooling.
 
 ## Building the Module
 
@@ -21,7 +21,7 @@ Their content is very useful when debugging 😄
 
 - **wwwroot/_lazy.json** *(manifest file)*
 
-  This file includes metadata to be consumed by the client in order to effectively find resources in the Module.<br/>As for v1 it includes **Razor Components and Pages** (with routing).
+  This file includes metadata to be consumed by the client in order to effectively find resources inside the Module.<br/>As for v1 it includes **Razor Components and Pages** (with routing).
 
 
 - **wwwroot/_lazy/** *(bin directory)*
@@ -30,17 +30,20 @@ Their content is very useful when debugging 😄
 
 ## Creating an "aggregated" Module
 
-Having *every* dependency copied for each module isn't a storage-friendly solution but it's perfect for creating completely isolated modules.
+Having *every* dependency copied to each module isn't a storage-friendly solution but it's perfect for creating completely isolated modules.
 
-If you are **not** aiming for **complete isolation** and **just want lazy loading**, the following approach is recommended:
+If you are **NOT** aiming for **absolute isolation** and **just want lazy loading**, the following approach is recommended:
 
-1. Remove the `BlazorLazyLoading.Module` reference from all your Lazy Modules.
-1. Create a new Module project **without any content or dependencies**, just `BlazorLazyLoading.Module`.
+1. Remove the `BlazorLazyLoading.Module` reference from all your Lazy Modules (if you already converted them).
+
+1. Create a new Module project **without any content or dependencies**, just `BlazorLazyLoading.Module`.<br/>*I personally recommend `ModulesHost` as for the name*.
+
 1. Reference all the lazy projects using `ProjectReference` and **specifying the module name** like the following:<br/>
-    ```
+    ```xml
     <ProjectReference Name="MyLazyArea" Include="..\MyLazyArea\MyLazyArea.csproj" />
     ```
-> **Important!** Be sure you specify a **module name** in the `ProjectReference` or it will **NOT** be able to generate the manifest properly at build time!
+
+    > ⚠️ **Important!** Be sure you specify a **module name** in the `ProjectReference` or it will **NOT** be able to generate the manifest properly at build time!
 
 ## Advanced scenario: Skipping the Manifest Generation
 
