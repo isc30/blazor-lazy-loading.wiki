@@ -40,7 +40,7 @@ If you are **NOT** aiming for **absolute dependency isolation** and **just want 
 
 1. Create a new Module project **without any content or dependencies**, just `BlazorLazyLoading.Module`. (*I personally recommend `ModulesHost` as for the name*)
 
-1. Reference all the lazy projects using `ProjectReference` and **specifying the module name** like the following:<br/>
+1. Reference all the RazorLib projects that you want to lazily load by using `ProjectReference` and **specifying the module name** like the following:<br/>
     ```xml
     <ProjectReference Name="MyLazyArea" Include="..\MyLazyArea\MyLazyArea.csproj" />
     ```
