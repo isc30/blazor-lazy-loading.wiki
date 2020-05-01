@@ -8,7 +8,7 @@ and... **done!** Your module can now be lazy loaded 😄<br/>
 
 > ℹ️ `BlazorLazyLoading.Module` will **NOT** add any runtime dependency, it just contains build tooling.
 
-## Building the Module
+# Building the Module
 
 When building the module, you will notice how 2 *paths* are automatically generated.<br/>
 Their content is very useful when debugging 😄
@@ -24,7 +24,7 @@ Their content is very useful when debugging 😄
 
 These files will be automaticlly served as StaticWebAssets by the Blazor host.
 
-## Creating an "Aggregated" Module
+# Creating an "Aggregated" Module
 
 Having *every* dependency copied to each module isn't a storage-friendly solution but it's perfect for creating completely isolated modules.
 
@@ -41,7 +41,7 @@ If you are **NOT** aiming for **absolute dependency isolation** and **just want 
 
     > ⚠️ **Important!** Be sure you specify a **module name** in the `ProjectReference` or it will **NOT** be able to generate the manifest properly at build time!
 
-## Advanced scenario: Skipping the Manifest Generation
+# Advanced scenario: Skipping the Manifest Generation
 
 If you wish to load the module manually by using `IAssemblyLoader`, you can disable the manifest generation step by setting `BLLGenerateLazyManifest` to `false`:
 
