@@ -4,7 +4,7 @@ In this section we will explore 2 things:
 
 # Creating a Lazy Loadable Module
 
-A lazy loadable module is just a **.NET assembly (project)** with few extra steps at build time. You can effectively lazy load assemblies!
+A lazy loadable module is just a **.NET assembly (project)** with few extra steps at build time.
 
 In order to covert your project to a lazy loadable module, it will require:
 - To use `Microsoft.NET.Sdk.Razor` as SDK.
