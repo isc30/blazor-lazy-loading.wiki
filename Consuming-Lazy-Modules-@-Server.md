@@ -1,6 +1,6 @@
 The following nuget package includes everything you need to support lazy loading on **Blazor Server** and **Prerendering**.<br/>
 
-It can be installed by adding the following line inside the csproj:
+It can be installed by adding the following line inside the host csproj:
 
 ```xml
 <PackageReference Include="BlazorLazyLoading.Server" Version="1.0.0" PrivateAssets="all" />
