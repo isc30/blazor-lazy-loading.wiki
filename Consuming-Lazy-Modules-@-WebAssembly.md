@@ -1,6 +1,3 @@
-BlazorLazyLoading needs to be installed in the Blazor host (server and wasm).
-
-# WebAssembly Host
 The following nuget package includes everything you need to support lazy loading on **Blazor WebAssembly** (when statically published or using DevServer).<br/>
 
 It can be installed by adding the following line inside the csproj:
