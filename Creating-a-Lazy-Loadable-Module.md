@@ -1,9 +1,3 @@
-In this section we will explore 2 things:
-* Installation of BlazorLazyLoading via NuGet
-* Project setup to enable lazy loading
-
-# Creating a Lazy Loadable Module
-
 A lazy loadable module is just a **.NET assembly (project)** with few extra steps at build time.
 
 In order to covert your csproj to a lazy loadable module, it will require:
