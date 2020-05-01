@@ -12,7 +12,7 @@ In order to covert your csproj to a lazy loadable module, it will require:
 
 and... **done!** Your module can now be lazy loaded 😄<br/>
 
-> ℹ️ `BlazorLazyLoading.Module` will not add any runtime dependency, it just contains build tooling.
+> ℹ️ `BlazorLazyLoading.Module` will **NOT** add any runtime dependency, it just contains build tooling.
 
 ## Building the Module
 
