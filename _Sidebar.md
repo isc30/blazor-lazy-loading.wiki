@@ -1,5 +1,4 @@
-* [Home](https://github.com/isc30/blazor-lazy-loading/wiki)
-
-* Consuming Lazy Modules
-  * [WebAssembly](https://github.com/isc30/blazor-lazy-loading/wiki/Consuming-Lazy-Modules---WebAssembly)
-  * [Server](https://github.com/isc30/blazor-lazy-loading/wiki/Consuming-Lazy-Modules---Server)
+* [**Home**](https://github.com/isc30/blazor-lazy-loading/wiki)
+* **Consuming Lazy Modules**
+  * [**WebAssembly**](https://github.com/isc30/blazor-lazy-loading/wiki/Consuming-Lazy-Modules-@-WebAssembly)
+  * [**Server**](https://github.com/isc30/blazor-lazy-loading/wiki/Consuming-Lazy-Modules-@-Server)**
