@@ -10,7 +10,7 @@ In order to covert your project to a lazy loadable module, it will require:
 - To use `Microsoft.NET.Sdk.Razor` as SDK.
 - To have `BlazorLazyLoading.Module` as `PackageReference` (recommended to use `PrivateAssets="all"`).
 
-and... **done!** Your assembly can now be lazy loaded 😄<br/>
+and... **done!** Your assembly (and every dependency) can now be lazy loaded 😄<br/>
 
 > (?) `BlazorLazyLoading.Module` will not add any runtime dependency, it just contains build tooling.
 
