@@ -28,7 +28,7 @@ These files will be automaticlly served as StaticWebAssets by the Blazor host.
 
 Having *every* dependency copied to each module isn't a storage-friendly solution but it's perfect for creating completely isolated modules. The "aggregated" module approach solves the storage and discoverability issue by completely isolating the assemblies from BlazorLazyLoading, except for a single one (`ModulesHost`) that will aggregate and serve all the lazy DLLs.
 
-This approach is **recommended** if:
+This approach is **always recommended** if:
 
 - You are **NOT** aiming for **absolute dependency isolation** and **just want lazy loading**.
 - You are **migrating** an **already existing application** to use BlazorLazyLoading.
