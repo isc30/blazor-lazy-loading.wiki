@@ -1,3 +1,5 @@
+# &lt;Lazy /&gt;
+
 Renders a Component (`IComponent`) from a Lazy Module based on it's **Name** or **TypeFullName** (*string*).
 
 # Render by using TypeFullName
