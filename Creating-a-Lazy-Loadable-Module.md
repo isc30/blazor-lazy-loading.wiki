@@ -8,7 +8,7 @@ After checking that, just add:
 <PackageReference Include="BlazorLazyLoading.Module" Version="1.0.0" PrivateAssets="all" />
 ```
 
-and... **done!** This module can now be lazy loaded 😄
+and... **done!** This project is now a module and can be lazy loaded 😄
 
 > ℹ️ `BlazorLazyLoading.Module` will **NOT** add any runtime dependency, it just contains build tooling.
 
