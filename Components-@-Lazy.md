@@ -14,8 +14,8 @@ This snippet renders a `Hello` Component assuming the type is `MyApplication.Hel
 
 # Named Components
 
-It is possible to manually name your Components and use that name later to resolve them.<br />
-This is done by adding a simple attribute `BlazorLazyLoading.LazyNameAttribute` to your Component:
+It is possible to **manually name** your Components and use that name later to resolve them.<br />
+This is done by adding a simple **attribute** `BlazorLazyLoading.LazyNameAttribute` to your Component:
 
 * Syntax: `.razor`
     ```razor
@@ -29,13 +29,13 @@ This is done by adding a simple attribute `BlazorLazyLoading.LazyNameAttribute` 
     public class Hello : IComponent { ... }
     ```
 
-And then render it like the following:
+And then **render** it like the following:
 
 ```xml
 <Lazy Name="SayHello" />
 ```
 
-In order to debug if your component names are generated properly, you can check the contents of `_lazy.json`:
+In order to *debug* if your component **name** is generated properly, you can check the contents of `_lazy.json`:
 ```json
 {
     "MyApplication": {
