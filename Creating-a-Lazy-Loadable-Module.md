@@ -41,7 +41,10 @@ Steps:
 
 1. Remove the `BlazorLazyLoading.Module` reference from all your Lazy Modules (if you already converted them).
 
-1. Create a new Module project **without any content or dependencies**, just `BlazorLazyLoading.Module`. (*I personally recommend `ModulesHost` as for the name*)
+1. Create a new Module project **without any content or dependencies** (*I personally recommend `ModulesHost` as for the name*) and add a reference to **BlazorLazyLoading.Module**:
+    ```xml
+    <PackageReference Include="BlazorLazyLoading.Module" Version="1.0.0" PrivateAssets="all" />
+    ```
 
 1. Reference all the RazorLib projects that you want to lazy load by using `ProjectReference` and **specifying the module name** like the following:<br/>
     ```xml
