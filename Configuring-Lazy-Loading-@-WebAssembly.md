@@ -17,10 +17,10 @@ builder.Services.AddLazyLoading(new LazyLoadingOptions
 
 # LazyLoadingOptions
 
-* ModuleHints
+* #### ModuleHints
+
+  In order to find the `_lazy.json` manifest files and DLLs, you need to specify *at least* an entry-point to a lazy module. This **must** be done by passing the *"known modules"* as **string**.
+
   >Specifies a list of Module Names (hints) to:
   >- Download DLLs from them
   >- Use their manifest to locate lazy resources
-
-* UseAssemblyIsolation
-  >x
