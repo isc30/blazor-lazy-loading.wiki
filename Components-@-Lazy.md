@@ -2,9 +2,11 @@
 
 Renders a Component (`IComponent`) from a Lazy Module based on it's **Name** or **TypeFullName** (*string*).
 
+This Component needs to exist in a *known* Lazy Module, either [hinted directly](Configuring-Lazy-Loading-@-Server#modulehints) or using [ModulesHost strategy](Creating-a-Lazy-Loadable-Module#creating-an-aggregated-module).
+
 # Render by using TypeFullName
 
-In order to render an `IComponent` by using **TypeFullName**, the only requirement is that it exists in a *known* Lazy Module.
+The is no extra prerequisite to render an `IComponent` by using **TypeFullName**:
 
 ```xml
 <Lazy Name="MyApplication.Hello" />
@@ -35,7 +37,7 @@ And then **render** it like the following:
 <Lazy Name="SayHello" />
 ```
 
-In order to *debug* if your component **name** is generated properly, you can check the contents of `_lazy.json`:
+In order to *debug* if your component **name** is generated properly, you can check the contents of `_lazy.json`.
 ```json
 {
     "MyApplication": {
