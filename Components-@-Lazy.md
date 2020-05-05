@@ -109,3 +109,7 @@ There are 2 Events you can hook to by just setting Callbacks in the Component:
     OnBeforeLoadAsync="l => Task.Delay(500)"
     OnAfterLoad='l => Console.WriteLine($"Loaded LazyComponent: {l.Name}")' />
 ```
+
+# SEO and Prerendering Support
+
+Don't worry about SEO. If you use BlazorServer or Prerendering, the Component will be **fully rendered** automatically by the server so there is no difference between rendering it directly or using `<Lazy>`.
