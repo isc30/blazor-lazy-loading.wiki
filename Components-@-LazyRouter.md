@@ -67,4 +67,4 @@ This is done by setting the `Loading` `RenderFragment`:
 
 # SEO and Prerendering Support
 
-Don't worry about SEO. If you use BlazorServer or Prerendering, the page will be **fully rendered** automatically by the server so there is no difference between `<Router>` and `<LazyRouter>` in that either.
+There is no need to worry about SEO. If you use BlazorServer or Prerendering, the returned HTML page will be **fully rendered** automatically by the server so there is no difference between the prerendered HTML content of `<Router>` and `<LazyRouter>`.
