@@ -23,17 +23,29 @@ There are 2 ways of approaching this:
 
 ### Disabling the Linker (easy)
 
-This option sounds worse that it is in reality. Yes, disabling the linker will ship mscorlib and netstandard as initial download to the browser, *BUT* that's all. The initial impact won't be big if we Lazy Load the rest of the application.
+This option sounds worse that it is in reality. Yes, disabling the linker will ship mscorlib as initial download to the browser, **BUT that's all**. The initial impact won't be big if we Lazy Load the rest of the application.
 
 ```xml
-<BlazorWebAssemblyEnableLinking>false</BlazorWebAssemblyEnableLinking>
+<PropertyGroup>
+    <BlazorWebAssemblyEnableLinking>false</BlazorWebAssemblyEnableLinking>
+</PropertyGroup>
 ```
 
-### Using LinkerConfig.xml
+### Using LinkerConfig.xml (advanced)
 
-Even if this solution is more advanced, it will give us the best performance.
+Even if this solution is more advanced, it will give us the best performance. Please refer to [the following guide](https://docs.microsoft.com/en-us/aspnet/core/host-and-deploy/blazor/configure-linker?view=aspnetcore-3.1#control-linking-with-a-configuration-file) to setup your *LinkerConfig.xml*.
 
-https://docs.microsoft.com/en-us/aspnet/core/host-and-deploy/blazor/configure-linker?view=aspnetcore-3.1#control-linking-with-a-configuration-file
+The recommendation here would be something like this, but you might need to adapt it for your needs:
+
+```xml
+<?xml version="1.0" encoding="UTF-8" ?>
+<linker>
+    <assembly fullname="netstandard" /> <!-- keep full netstandard since its used by the lazy modules -->
+    <assembly fullname="ModulesHost" /> <!-- keep full entrypoint -->
+</linker>
+```
+
+Done! Lazy Loading is now configured 😄
 
 # LazyLoadingOptions
 
@@ -44,5 +56,3 @@ https://docs.microsoft.com/en-us/aspnet/core/host-and-deploy/blazor/configure-li
   >Specifies a list of Module Names (hints) to:
   >- Download DLLs from them
   >- Use their manifest to locate lazy resources
-
-# Advanced Scenario
