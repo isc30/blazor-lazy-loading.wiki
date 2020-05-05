@@ -1,6 +1,6 @@
 # Wiki Index
 
-* [Home](https://github.com/isc30/blazor-lazy-loading/wiki)
+* [Home / FAQ](https://github.com/isc30/blazor-lazy-loading/wiki)
 * [Creating a Lazy Module](Creating-a-Lazy-Loadable-Module)
   * [Migrating an existing Application](Creating-a-Lazy-Loadable-Module#creating-an-aggregated-module)
 * [Configuring Lazy Loading](Configuring-Lazy-Loading)
