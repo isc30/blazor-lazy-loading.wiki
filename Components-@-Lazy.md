@@ -8,7 +8,7 @@ This Component needs to exist in a *known* Lazy Module, either [hinted directly]
 
 The is no extra prerequisite to render an `IComponent` by using **TypeFullName**:
 
-```xml
+```razor
 <Lazy Name="MyApplication.Hello" />
 ```
 
@@ -33,7 +33,7 @@ This is done by adding a simple **attribute** `BlazorLazyLoading.LazyNameAttribu
 
 And then **render** it like the following:
 
-```xml
+```razor
 <Lazy Name="SayHello" />
 ```
 
@@ -49,4 +49,62 @@ In order to *debug* if your component **name** is generated properly, you can ch
         ]
     }
 }
+```
+
+# Custom 'Loading' view
+
+It is possible to customize the `<Lazy>` Component with a **loading** `RenderFragment` that will get rendered while everything is being initialized.
+
+It only requires setting a `RenderFragment` called `Loading`:
+
+```razor
+<Lazy Name="SayHello">
+    <Loading>
+        <p>Loading, please wait</p>
+        <div class="spinner" />
+    </Loading>
+</Lazy>
+```
+
+# Custom 'Error' view
+
+It is possible to customize the 'error' `RenderFragment` that gets renderd if the Component fails to initialize *(because some assembly failed to load, such element doesn't exist, etc)*.
+
+It only requires setting a `RenderFragment` called `Error`:
+
+```razor
+<Lazy Name="SayHello">
+    <Error>
+        <p class="error">Something bad happened</p>
+    </Error>
+</Lazy>
+```
+
+# Handling Errors
+
+It is possible to specify if a Component is **Required** (if a loading error throws an exception) by setting the property `Required` *(bool)* on it.
+
+```razor
+<Lazy Required="false" Name="Unknown" /> @* this will simply not get rendered *@
+<Lazy Required="true" Name="Unknown" /> @* this will throw an exception *@
+```
+
+# Hooking into Events
+
+There are 2 Events you can hook to by just setting Callbacks in the Component:
+
+* #### OnBeforeLoadAsync
+
+    This callback will be awaited **before** trying to resolve the Component from the manifests.
+    Useful for delaying a Component render to perform another operation before, and Debugging with `Task.Delay`.
+
+* #### OnAfterLoad
+
+    This callback will be invoked **after** resolving and rendering the lazy Component.
+
+```razor
+<Lazy
+    Name="SayHello"
+    OnBeforeLoadAsync="l => Task.Delay(500)"
+    OnAfterLoad='l => Console.WriteLine($"Loaded LazyComponent: {l.Name}")' />
 ```
