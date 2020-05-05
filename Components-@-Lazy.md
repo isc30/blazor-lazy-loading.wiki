@@ -112,4 +112,4 @@ There are 2 Events you can hook to by just setting Callbacks in the Component:
 
 # SEO and Prerendering Support
 
-Don't worry about SEO. If you use BlazorServer or Prerendering, the Component will be **fully rendered** automatically by the server so there is no difference between rendering it directly or using `<Lazy>`.
+Don't worry about SEO. If you use BlazorServer or Prerendering, the Component HTML will be **fully rendered** automatically by the server so there is no difference between the prerendered HTML content of rendering it directly and using `<Lazy>`.
