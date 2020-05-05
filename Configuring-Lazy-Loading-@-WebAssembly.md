@@ -15,6 +15,26 @@ builder.Services.AddLazyLoading(new LazyLoadingOptions
 });
 ```
 
+# Configuring the Linker
+
+In order to load assemblies dynamically, the linker can be a big issue since it is **enabled** for release builds **by default**.
+
+There are 2 ways of approaching this:
+
+### Disabling the Linker (easy)
+
+This option sounds worse that it is in reality. Yes, disabling the linker will ship mscorlib and netstandard as initial download to the browser, *BUT* that's all. The initial impact won't be big if we Lazy Load the rest of the application.
+
+```xml
+<BlazorWebAssemblyEnableLinking>false</BlazorWebAssemblyEnableLinking>
+```
+
+### Using LinkerConfig.xml
+
+Even if this solution is more advanced, it will give us the best performance.
+
+https://docs.microsoft.com/en-us/aspnet/core/host-and-deploy/blazor/configure-linker?view=aspnetcore-3.1#control-linking-with-a-configuration-file
+
 # LazyLoadingOptions
 
 * #### ModuleHints
@@ -24,3 +44,5 @@ builder.Services.AddLazyLoading(new LazyLoadingOptions
   >Specifies a list of Module Names (hints) to:
   >- Download DLLs from them
   >- Use their manifest to locate lazy resources
+
+# Advanced Scenario
