@@ -87,6 +87,7 @@ It is possible to specify if a Component is **Required** (if a loading error thr
 ```razor
 <Lazy Required="false" Name="Unknown" /> @* this will simply not get rendered *@
 <Lazy Required="true" Name="Unknown" /> @* this will throw an exception *@
+@* both will render the 'error' view *@
 ```
 
 # Hooking into Events
