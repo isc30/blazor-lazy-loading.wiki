@@ -1,6 +1,6 @@
 # &lt;Lazy /&gt;
 
-Renders a Component (`IComponent`) from a Lazy Module based on it's **Lazy Name** or **TypeFullName** (*string*).
+Renders a Component (`IComponent`) from a Lazy Module based on it's **LazyName** or **TypeFullName** (*string*).
 
 This Component needs to exist in a *known* Lazy Module, either [hinted directly](Configuring-Lazy-Loading-@-Server#modulehints) or using [ModulesHost strategy](Creating-a-Lazy-Loadable-Module#creating-an-aggregated-module).
 
