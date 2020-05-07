@@ -54,7 +54,7 @@ Steps:
     </ItemGroup>
     ```
 
-2. Include the Referenced Assemblies in the Manifest generation:<br/>
+2. Include the referenced Assemblies in the Manifest generation:<br/>
     ```xml
     <ItemGroup>
         <BLLManifestAssemblies Include="MyComponents" />
