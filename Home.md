@@ -16,4 +16,4 @@ Please use the **Wiki Index** panel to navigate to the different pages --->
 
 - Can my Lazy Modules contain references to NuGet packages?
 
-  >Yes, every nested dependency of a Module (including NuGet DLLs) will have a Lazy download that will be triggered only when the NuGet package is required.
+  >Yes, every nested dependency of a Module (including NuGet DLLs) will have a Lazy download that will be triggered only when required.
