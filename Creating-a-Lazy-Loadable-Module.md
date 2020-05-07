@@ -5,7 +5,7 @@ In order to covert your csproj to a lazy loadable module, it will require:
 
 After checking that, just add:
 ```xml
-<PackageReference Include="BlazorLazyLoading.Module" Version="1.0.0" PrivateAssets="all" />
+<PackageReference Include="BlazorLazyLoading.Module" Version="1.1.0" PrivateAssets="all" />
 ```
 
 and... **done!** This project is now a module and can be lazy loaded 😄
@@ -28,7 +28,7 @@ Their content is very useful when debugging 😄
 
 These files will be automaticlly served as StaticWebAssets by the Blazor host.
 
-# Creating an "Aggregated" Module
+# 🌟 Using "ModulesHost" (aggregated module)
 
 Having *every* dependency copied to each module isn't a storage-friendly solution but it's perfect for creating completely isolated modules. The "aggregated" module approach solves the storage and discoverability issue by completely isolating the assemblies from BlazorLazyLoading, except for a single one (`ModulesHost`) that will aggregate and serve all the lazy DLLs.
 
@@ -43,22 +43,31 @@ Steps:
 
 1. Create a new Module project **without any content or dependencies** (*I personally recommend `ModulesHost` as for the name*) and add a reference to **BlazorLazyLoading.Module**:
     ```xml
-    <PackageReference Include="BlazorLazyLoading.Module" Version="1.0.0" PrivateAssets="all" />
+    <PackageReference Include="BlazorLazyLoading.Module" Version="1.1.0" PrivateAssets="all" />
     ```
 
-1. Reference all the RazorLib projects that you want to lazy load by using `ProjectReference` and **specifying the module name** like the following:<br/>
+1. Reference all the RazorLib projects that you want to lazy load by using `ProjectReference` or `PackageReference`. For example:
     ```xml
-    <ProjectReference Name="MyLazyArea" Include="..\MyLazyArea\MyLazyArea.csproj" />
+    <ItemGroup>
+        <ProjectReference Include="../MyComponents.csproj" />
+        <PackageReference Include="isc30.MyPages" />
+    </ItemGroup>
     ```
 
-    > ⚠️ **Important!** Be sure you specify a **module name** in the `ProjectReference` or it will **NOT** be able to generate the manifest properly at build time!
+2. Include the Referenced Assemblies in the Manifest generation:<br/>
+    ```xml
+    <ItemGroup>
+        <BLLManifestAssemblies Include="MyComponents" />
+        <BLLManifestAssemblies Include="MyPages" /> <!-- notice the assembly name for the nuget package -->
+    </ItemGroup>
+    ```
 
 # Advanced scenario: Skipping the Manifest Generation
 
-If you wish to load the module manually by using `IAssemblyLoader`, you can disable the manifest generation step by setting `BLLGenerateLazyManifest` to `false`:
+If you wish to load the module manually by using `IAssemblyLoader`, you can disable the manifest generation step by setting `BLLGenerateManifest` to `false`:
 
 ```xml
 <PropertyGroup>
-    <BLLGenerateLazyManifest>false<BLLGenerateLazyManifest>
+    <BLLGenerateManifest>false<BLLGenerateManifest>
 </PropertyGroup>
 ```
