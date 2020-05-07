@@ -16,4 +16,4 @@ Please use the **Wiki Index** panel to navigate to the different pages --->
 
 - Can I lazy load NuGet packages?
 
-  >Yes, as long as the NuGet package is a dependency of a Module (or a subproject of the Module), the download will also be Lazy and only triggered when the NuGet package is used.
+  >Yes, as long as the NuGet package is a dependency of a Module (or a subproject of the Module), the download will also be Lazy and only triggered when the NuGet package is required.
