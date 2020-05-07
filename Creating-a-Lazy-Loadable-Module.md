@@ -58,7 +58,9 @@ Steps:
     ```xml
     <ItemGroup>
         <BLLManifestAssemblies Include="MyComponents" />
-        <BLLManifestAssemblies Include="MyPages" /> <!-- notice the assembly name for the nuget package -->
+
+        <!-- notice the assembly name for the nuget package -->
+        <BLLManifestAssemblies Include="MyPages" />
     </ItemGroup>
     ```
 
