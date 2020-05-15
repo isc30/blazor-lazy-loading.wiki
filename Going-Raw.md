@@ -1,1 +1,1 @@
-To be written. This section will be about `IAssemblyDataLocator`, `IAssemblyLoader`, etc
+To be written. You can already configure `IAssemblyDataLocator` and `IManifestLocator` in the latest beta. The docs will come with the stable version :)
